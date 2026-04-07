@@ -1,0 +1,13 @@
+installe this 
+# Vision & Traitement d'image
+opencv-python
+numpy
+
+# Intelligence Artificielle (OCR & LLM)
+easyocr
+ollama
+torch
+torchvision
+
+# Utilitaires
+python-dotenv
