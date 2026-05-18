@@ -1,0 +1,142 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Transformée de Fourier}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Propriétés de la Transformée de Fourier} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Transformée de Fourier} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Université \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Cette note présente une analyse détaillée des données fournies, incluant l'identification des modèles et des tendances émergentes. Les listes à puces Markdown sont utilisées pour reprendre les principaux résultats.
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Linéarité} : $a f(x) + b g(x) \rightarrow a F(\omega) + b G(\omega)$
+\textbf{Translation} : $f(x - T) \rightarrow e^{-i\omega T} F(\omega)$
+\textbf{Homothésie} : $f(ax) \rightarrow \frac{1}{|a|} F\left(\frac{\omega}{a}\right)$
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $F(\omega) = \int_{-\infty}^{\infty} f(x) e^{-i\omega x} dx$$
+  \item $\displaystyle $f(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega) e^{i\omega x} d\omega$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Linéarité}
+\begin{itemize}
+  \item La transformée de Fourier est linéaire.
+  \item Cela signifie que si vous avez deux fonctions $f(x)$ et $g(x)$ et deux constantes $a$ et $b$, alors :
+  \item La transformée de Fourier de $a f(x) + b g(x)$ est $a F(\omega) + b G(\omega)$.
+  \item Exemple : $F(2f + 3g) = 2F(f) + 3F(g)$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Translation}
+\begin{itemize}
+  \item La translation d'une fonction $f(x)$ de $T$ unités vers la droite donne $f(x - T)$.
+  \item La transformée de Fourier de $f(x - T)$ est $e^{-i\omega T} F(\omega)$.
+  \item Exemple : $f_T(x) = f(x - T) \rightarrow F_T(\omega) = e^{-i\omega T} F(\omega)$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Homothésie}
+\begin{itemize}
+  \item L'homothésie d'une fonction $f(x)$ de facteur $a$ donne $f(ax)$.
+  \item La transformée de Fourier de $f(ax)$ est $\frac{1}{|a|} F\left(\frac{\omega}{a}\right)$.
+  \item Exemple : si $f_0(x) = f(x/a)$, alors $F_0(\omega) = a F(a\omega)$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+1 hpuidk \_ \& TnasPaumk \% Fumc 4o-Pg-T)l 4 Lineonke Exembfs - Calcups L TF ake [528+3]-414+5 el-4 F(3u6-2) +5 14 4 (z+3))(4) = YTFTawgk Taoslaho \{6) = 2H F-3 T=2 19(f)2F(z7)\} f6) =P6-4) = 2l*-4 Te)=n(x - 2) claT 2 5(4 ' Linank X( 4\%(-9-614)) 2 35476)6)  45 JyIF Hohorh Iso P84) =P/8\textasciitilde{}) \textasciitilde{}( 3 e 1a912(6] + 4 5.2 sin\_r(etdk) e 9(neg) Aug 1F4 - 4 Aind) 9 YzT 9 Awn? \textasciitilde{}i84 5æi* Vz 2 3e + Atqz Vzr 2
+}
+\end{tcolorbox}
+\end{document}

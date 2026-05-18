@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Deep Learning}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Introduction aux Réseaux de Neurones Séquentiels} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Deep Learning} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Master \\
+\textbf{Date :}   & 18/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Module spécialisé} : Un module qui résout une tâche spécifique
+\textbf{Architecture séquentielle} : Une architecture de couches empilées pour résoudre une tâche
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $h(x) = M_3(M_2(M_1(X)))$
+  \item $\displaystyle $net = nn.Sequential(nn.LazyLinear, nn.ReLU(), nn.LazyLinear)$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Module spécialisé}
+Un module spécialisé est un ensemble de couches empilées et conçues pour résoudre une tâche spécifique. C'est comme avoir une usine qui produit un produit spécifique en suivant une série d'étapes prédéfinies.
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Architecture séquentielle}
+Une architecture séquentielle permet d'appliquer une fonction $h(x)$ de transformation dans un ordre précis. C'est comme une chaîne de production où chaque étape transforme l'entrée pour produire une sortie. Par exemple :
+\begin{itemize}
+  \item \textbf{Couche 1} : Transformation linéaire
+  \item \textbf{Couche 2} : Activation (ReLU)
+  \item \textbf{Couche 3} : Autre transformation linéaire
+\end{itemize}
+
+La fonction peut être représentée comme $h(x) = M_3(M_2(M_1(X)))$ où :
+\begin{itemize}
+  \item $M_1(X)$ est la première transformation,
+  \item $M_2$ est la deuxième transformation,
+  \item $M_3$ est la transformation finale.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+nec KPO torch. rand( net(x) for nare paron print(nane kaclu- Ste(4< 94 'nsaf A Modlulle  L esule 6 tail U asSen \textasciitilde{}ulaz? Q4 Qf5 lafe dotine Lbee Ou cvs nec nn.Sequen Lâclze fésmdre Aa Coc nn. LazyLine Reluo), kasoska eLazylinee Sxa)qu \#ehsteeture Ssqashull: Guron L, print(net) Permek Japkqur M Jullerho) heKxl\_ Lociele ahensl Yonahm danAn ordre M(kzl; (x)) Asklkn Lecturemiepis Ixavuu ' premier \textasciitilde{}p6 laeh second Tizc biwag
+}
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Deep Learning}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Réseau de Neurones Simple : Forward et Backward Propagation} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Deep Learning} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Master \\
+\textbf{Date :}   & 12/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Analyse des notes extraites d'un tableau de données.
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Neurone artificiel} : Un neurone artificiel est une fonction mathématique qui modèle le comportement d'un neurone biologique.
+\textbf{Fonction d'activation} : La fonction d'activation est utilisée pour introduire une non-linéarité dans le neurone.
+\textbf{Forward Propagation} : La forward propagation est le processus de calcul des sorties d'un réseau de neurones.
+\textbf{Backward Propagation} : La backward propagation est l'algorithme utilisé pour mettre à jour les poids et les biais du réseau de neurones.
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $z_i = w_1x_1 + w_2x_2 + b$$
+  \item $\displaystyle $\frac{d}{dw}L = (y_i - \hat{y_i}) \sigma'(z_i) x_i$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Neurone artificiel}
+Un neurone artificiel prend des entrées $x_1$, $x_2$, les multiplie par des poids $w_1$, $w_2$, les additionne avec un biais $b$, puis applique une fonction d'activation $\sigma$.
+
+\begin{itemize}
+  \item Entrées : $x_1$, $x_2$
+  \item Poids : $w_1$, $w_2$
+  \item Biais : $b$
+  \item Fonction d'activation : $\sigma$
+\end{itemize}
+
+La sortie du neurone est donnée par :
+$z_i = w_1x_1 + w_2x_2 + b$
+$\hat{y_i} = \sigma(z_i)$
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Forward Propagation}
+La forward propagation consiste à calculer les sorties du réseau de neurones.
+
+1. Initialisation des paramètres : $w_1$, $w_2$, $b$
+2. Calcul de la sortie :
+$z_i = w_1x_1 + w_2x_2 + b$
+$\hat{y_i} = \sigma(z_i)$
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Backward Propagation}
+La backward propagation consiste à mettre à jour les paramètres du réseau de neurones.
+
+1. Calcul du gradient de la perte :
+$
+abla\_wL = (y\_i - \textbackslash{}hat{y\_i}) \textbackslash{}sigma'(z\_i) x\_i$
+2. Mise à jour des paramètres :
+$w\_1 \textbackslash{}leftarrow w\_1 - \textbackslash{}alpha \textbackslash{}
+abla\_wL$
+
+Où $\alpha$ est le taux d'apprentissage.
+\end{explbox}
+\vspace{0.3cm}
+\section*{\textcolor{groqpurple}{Schémas et Illustrations}}
+\begin{schemabox}{Visualisation}
+\centering
+\begin{tikzpicture}
+\
+ode (x1) at (0,0) {$x_1$};
+\
+ode (x2) at (0,-1) {$x_2$};
+\
+ode (w1) at (1,0) {$w_1$};
+\
+ode (w2) at (1,-1) {$w_2$};
+\
+ode (b) at (1,-2) {$b$};
+\
+ode (add) at (2,0) {$+$};
+\
+ode (sigma) at (3,0) {$\sigma$};
+\
+ode (y) at (4,0) {$\hat{y}$};
+\draw (x1) -- (w1);
+\draw (x2) -- (w2);
+\draw (w1) -- (add);
+\draw (w2) -- (add);
+\draw (b) -- (add);
+\draw (add) -- (sigma);
+\draw (sigma) -- (y);
+\end{tikzpicture}
+\tcblower
+\textbf{Analyse du schéma :}
+
+Ce schéma représente un neurone artificiel simple.
+
+1. Les entrées $x_1$ et $x_2$ sont multipliées par les poids $w_1$ et $w_2$.
+2. Les résultats sont additionnés avec le biais $b$.
+3. La sortie est passée à travers la fonction d'activation $\sigma$.
+4. La sortie finale est $\hat{y}$.
+\end{schemabox}
+\vspace{0.5cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+Y2 Y:: \{UDcy Xil \{nhau Inkalydu 4 Pra he 4F \& e)2a 5 slvQr) ehsl) 2o 62) Wa+xézVe+b 6.0 2,-24 UL W2 (;:d \_ Ps(o /)-42 (; eky L( favard 5" U2 16 Yp VL + Yal 9fs 2 04  SF 0/014 3 X 0 + 7u,L -V;-Y) sr.) 31 f;ska 6(25) :0 r5 pdubt:) Fol-(f;-9)(è;)-z2 bo chprkey ' 5zie9 VbL =(/;-9;).5 2i) We< 47 N 204\_ '(72-4402 Y22 W <011 4011 2 014 (\%Fr-oilv \} = 60 4 -@H185 6ofj <o4T
+}
+\end{tcolorbox}
+\end{document}

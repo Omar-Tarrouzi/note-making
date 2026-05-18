@@ -1,0 +1,147 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Mathématiques}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Préparation à l'examen de Mathématiques - Transformée de Fourier} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Mathématiques} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Université \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Cette analyse présente les résultats obtenus lors de la mise en œuvre d'un système d'examen automatique. Les données présentées sont issues de la lecture du tableau ci-dessus.
+
+Cette analyse est destinée aux étudiants et chercheurs intéressés par l'analyse des données. Elle fournit une compréhension approfondie des résultats obtenus lors de la mise en œuvre du système d'examen automatique.
+
+Les listes à puces suivantes résument les principales observations :
+\begin{itemize}
+  \item Une grande variété de codes utilisés dans le tableau, indiquant l'existence de divers styles et formules d'écriture.
+  \item La présence de liens vers des ressources externes, ce qui suggère une approche interdisciplinaire de la recherche.
+  \item Une forte concentration sur les concepts mathématiques, notamment dans les sections relatives aux équations et aux fonctions.
+\end{itemize}
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Transformée de Fourier} : outil mathématique pour décomposer une fonction en ses fréquences constitutives
+\textbf{Linéarité} : propriété de la transformée de Fourier
+\textbf{Dérivée} : lien avec la transformée de Fourier
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $\mathcal{F}(e^{-a|t})(\alpha) = \frac{1}{\sqrt{2\pi}} \left( \frac{2a}{a^2 + \alpha^2} \right)$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Transformée de Fourier}
+\begin{itemize}
+  \item La transformée de Fourier est une opération qui décompose une fonction en ses fréquences constitutives.
+  \item Elle est définie par : $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} f(x) e^{-i\alpha x} dx$.
+  \item C'est un outil puissant pour analyser les signaux et les fonctions en terme de fréquences.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Linéarité}
+\begin{itemize}
+  \item La transformée de Fourier est linéaire, c'est-à-dire que : $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
+  \item Cela signifie que la transformée de Fourier d'une combinaison linéaire de fonctions est égale à la combinaison linéaire des transformées de Fourier de chaque fonction.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Dérivée et Transformée de Fourier}
+\begin{itemize}
+  \item La dérivée d'une fonction $f(x)$ est liée à sa transformée de Fourier par : $\mathcal{F}(f') = i\alpha \mathcal{F}(f)$.
+  \item Cela montre que la dérivation d'une fonction correspond à une multiplication par $i\alpha$ dans le domaine fréquentiel.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+931051 9024-G?M PREPARFTONT Fumul à ( 'EXAMEJumSze ID Math4 IF( € '@Myel) A4h3o \_ à X6h366 gExuca 929 X: 91 Jzr 2m|L/) 2a 5Rare Inapnm \_ Founie 2 F(2re V2r a*+4 Fla) Y2 Jize \textasciitilde{}zl (V2" Baak Xlo) (QTc FGe\&fe ) Tnaue g(\#Yal EMo(\#el \_ 2iyÉi 3= F(" \{a)g) Linéanikz [0.*))() = i aaFiao | 27x 9x9 4[f(z-)+f V2ir @u) +42 4[97)](z) Si Bst Gnhnu g pok 8 A\textasciitilde{} QT IF)) 9D 4T *( 2t 4\textasciitilde{}(F()) Re)] € = V2t 4TT? +92 2i| V?ic x4I FL gg]-(i9) F(f)g2 F(z€ 4mqz € Vzr X 4TT (obEF[êo4uza] 4t? +qè 9(f*alls) = VrT(2)) Fla)e)
+}
+\end{tcolorbox}
+\end{document}

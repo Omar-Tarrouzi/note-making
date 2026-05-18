@@ -1,0 +1,110 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm, boxrule=1.5pt
+}
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm, boxrule=1.5pt
+}
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced, boxrule=1pt
+}
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm, boxrule=1.5pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Mathématiques}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge\bfseries\textcolor{groqpurple}{Transformée de Fourier} \par}
+\vspace{1cm}
+{\Large Matière : \textcolor{conceptblue}{Mathématiques} \par}
+\vspace{0.5cm}
+{\large Niveau : Supérieur \par}
+\vspace{0.3cm}
+{\large Source : \textit{Hybrid (Ollama + Groq)} \par}
+\vspace{0.3cm}
+{\large Date : 10/05/2026 \par}
+\vspace*{\fill}
+\end{titlepage}
+
+\begin{ollamabox}{Résumé Local (Ollama)}
+\begin{itemize}
+  \item La \textbf{Transformée de Fourier} décompose un signal en fréquences.
+  \item Les \textbf{racines n-ièmes} de l'unité sont les solutions de $z^n = 1$.
+  \item Propriétés clés : linéarité, translation, dérivation.
+\end{itemize}
+\end{ollamabox}
+\vspace{0.5cm}
+
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+
+\begin{conceptbox}{Concepts clés}
+\begin{itemize}
+  \item Transformée de Fourier
+  \item Racines n-ièmes de l'unité
+  \item Linéarité
+  \item Translation
+  \item Dérivée
+\end{itemize}
+\end{conceptbox}
+\vspace{0.5cm}
+
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle F(\omega) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x)e^{-i\omega x}\, dx$
+  \item $\displaystyle z^n = 1$
+  \item $\displaystyle e^{i\theta} = \cos(\theta) + i\sin(\theta)$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+
+\begin{explbox}{Transformée de Fourier}
+La transformée de Fourier permet de décomposer un signal en ses fréquences constitutives.
+C'est un outil fondamental en traitement du signal et en analyse harmonique.
+\end{explbox}
+\vspace{0.3cm}
+
+\begin{explbox}{Racines n-ièmes de l'unité}
+Les racines n-ièmes de l'unité sont les $n$ nombres complexes $z_k = e^{i\frac{2k\pi}{n}}$.
+Elles forment un polygone régulier dans le plan complexe.
+\end{explbox}
+
+\end{document}

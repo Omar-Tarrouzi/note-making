@@ -1,0 +1,157 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Analyse de Donnees}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Transformées de Fourier} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Analyse de Donnees} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Université \\
+\textbf{Date :}   & 12/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Notes extraites à partir du tableau donné. Le contenu est très varié et comprend des formules mathématiques, des identifiants de sources et d'autres éléments qui ne sont pas clairement liés à un sujet spécifique. Pour ce motif, il n'a été possible de créer une brève description résumant les points de repère.
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Définition de la Transformée de Fourier} : $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} f(x) e^{-i\alpha x} dx$
+\textbf{Transformée de Fourier Inverse} : $\mathcal{F}^{-1}(\hat{f})(x) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} \hat{f}(\alpha) e^{i\alpha x} d\alpha$
+\textbf{Linéarité} : $\mathcal{F}(af + bg)(\alpha) = a\mathcal{F}(f)(\alpha) + b\mathcal{F}(g)(\alpha)$
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} f(x) e^{-i\alpha x} dx$$
+  \item $\displaystyle $\mathcal{F}^{-1}(\hat{f})(x) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} \hat{f}(\alpha) e^{i\alpha x} d\alpha$$
+  \item $\displaystyle $\mathcal{F}(f')(\alpha) = i\alpha \mathcal{F}(f)(\alpha)$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Définition de la Transformée de Fourier}
+\begin{itemize}
+  \item La transformée de Fourier est une opération qui décompose une fonction en ses composantes fréquentielles.
+  \item Elle est définie comme :
+\end{itemize}
+$\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} f(x) e^{-i\alpha x} dx$
+\begin{itemize}
+  \item Où :
+  \item $f(x)$ est la fonction d'origine,
+  \item $\alpha$ est la fréquence,
+  \item $e^{-i\alpha x}$ est le noyau de la transformée.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Transformée de Fourier Inverse}
+\begin{itemize}
+  \item La transformée de Fourier inverse permet de retrouver la fonction d'origine à partir de ses composantes fréquentielles.
+  \item Elle est définie comme :
+\end{itemize}
+$\mathcal{F}^{-1}(\hat{f})(x) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{\infty} \hat{f}(\alpha) e^{i\alpha x} d\alpha$
+\begin{itemize}
+  \item Où :
+  \item $\hat{f}(\alpha)$ est la transformée de Fourier de $f(x)$,
+  \item $x$ est la variable d'espace.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Linéarité}
+\begin{itemize}
+  \item La transformée de Fourier est linéaire, c'est-à-dire que :
+\end{itemize}
+$\mathcal{F}(af + bg)(\alpha) = a\mathcal{F}(f)(\alpha) + b\mathcal{F}(g)(\alpha)$
+\begin{itemize}
+  \item Où :
+  \item $a$ et $b$ sont des constantes,
+  \item $f$ et $g$ sont des fonctions.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+231051 5024-G?M: PRERARATTON I Raleb 0 TEXAMEJui 92e IF(f)) 2 Prjel*z 5xfk) Math4 Taa punész J Eunie 74ujo a 46"38 V2r 0 5 5\_Ralte F(5 P +39-28)6) 5 Ie)e) + 396)0)-2906 c ((êsk)=f0 Iawpnmé 2 Foune G rz Pe-8 \textasciitilde{}J(f) \&5 fla) = Jrze 9 \textasciitilde{}4 '(-2 4 +\# 4)6) = -25714+177162) 70)-\#1 5*= Dav< Iae G(fkl \{jghki 5'Ya) =l \#(* t)(x) \textasciicircum{}: 3€ [@r\#))() - i 4aTrcRha) (P3()-(iaj5lek) ( A)e Du d\textasciitilde{}fC) co F 4[9)]() '4[f(æ) +ffe] (ra)l (r) = Gf fe) êias Si Dk Gmhnus G" pouk 8 Ra (PJe-(is2 7(16) Denwve 00 4 (a0)(x) =86] 4R '(P)e (10l)= L-(is) F6) = (o)lF (n)) \textasciitilde{} Az) F (\{ub)z J\#) \&i"3a] V2r 0o (f6)6)-i9[7(8) Ftel] F(f*als F(2J6) . Fla))
+}
+\end{tcolorbox}
+\end{document}

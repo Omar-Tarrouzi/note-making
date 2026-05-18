@@ -1,0 +1,140 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Mathématiques}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Préparation à l'examen de Math 4} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Mathématiques} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Université \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Erreur LLM : Extra data: line 6 column 1 (char 87)
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Transformée de Fourier} : $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{+\infty} f(x)e^{-i\alpha x} dx$
+\textbf{Propriétés de la Transformée de Fourier} : Linéarité, Translation, Homothétie
+\textbf{Dérivée et Transformée de Fourier} : $\mathcal{F}(f')(\alpha) = i\alpha \mathcal{F}(f)(\alpha)$
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{+\infty} f(x)e^{-i\alpha x} dx$$
+  \item $\displaystyle $\mathcal{F}(f')(\alpha) = i\alpha \mathcal{F}(f)(\alpha)$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Transformée de Fourier}
+\begin{itemize}
+  \item La transformée de Fourier est une opération qui décompose une fonction en ses composantes fréquentielles.
+  \item \textbf{Définition} : $\mathcal{F}(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int\_{-\infty}^{+\infty} f(x)e^{-i\alpha x} dx$.
+  \item \textbf{Interprétation} : C'est comme demander à une chanson quel est son contenu en termes de fréquences (basses, hautes).
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Propriétés de la Transformée de Fourier}
+\begin{itemize}
+  \item \textbf{Linéarité} : $\mathcal{F}(af + bg) = a\mathcal{F}(f) + b\mathcal{F}(g)$.
+  \item \textbf{Translation} : $\mathcal{F}(f(x - a))(\alpha) = e^{-i\alpha a} \mathcal{F}(f)(\alpha)$.
+  \item \textbf{Homothétie} : $\mathcal{F}(f(ax))(\alpha) = \frac{1}{|a|} \mathcal{F}(f)(\frac{\alpha}{a})$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Dérivée et Transformée de Fourier}
+\begin{itemize}
+  \item \textbf{Dérivée} : $\mathcal{F}(f')(\alpha) = i\alpha \mathcal{F}(f)(\alpha)$.
+  \item Cela signifie que la dérivée d'une fonction est transformée en multiplication par $i\alpha$ dans le domaine fréquentiel.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+9310519024-G8M PREPARATON a TExAmsam \%2e ID Fumul Paa 4 Ma7h*j044652 vExecia X: 0 2 Rare F(X ) 'Zfmes ia*Jx Zapnma \% Foune 3/ +0 Pla) V2 [rae pez Cosx dx Si\_Ra imparz] RC2)=-f 52 5 1+22 +oe Dave Inag Rge)  ek Pars Guus \#Ysl Hig >F(P)e) = 9i P6) Ainaa)le RC-*) = Y2T [0.\#)() = ` ic*a@) A+Gx) F 4[97)]6) =4[f(zt) +R Ke(4æ) A+o€ 2> Si Pet @x 4+92) Pl) Rex)=8) Si Bst Ghinn g Pt \% Ra S(r)) = 9 Lo s-'(0)x)=RgL V27r ff6) csxaz)dr  FLée] (is) F(f)C F \textasciitilde{}@kf Jæ) \#iaza f6) cola?)dx =  @F(f)6)| Vr F(fxalls) = YJr T(2)) Fla)
+}
+\end{tcolorbox}
+\end{document}

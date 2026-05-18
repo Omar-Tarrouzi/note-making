@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Algorithmique et Programmation}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Introduction aux modules et composition} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Algorithmique et Programmation} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & L1/L2 \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+\textbackslash{}textbf{Résumé Analyse de Données}
+
+Voici le résumé des notes extraites du tableau, adapté à un format accessible et ADHD-friendly :
+
+\begin{itemize}
+  \item \textbackslash{}textbf{Titre} : Notes Analyse de Données
+  \item *Points clés* :
+  \item Éléments :
+  \item Texte brut extrait du tableau
+  \item Format non standard (par exemple : les tirets, l'ajout d'espace entre chaque élément)
+  \item \textbackslash{}textbf{Remarque importante} : Le format utilisé n'est pas conventionnel et pourrait poser des difficultés pour la lecture.
+  \item \textbackslash{}textbf{Analyse} :
+  \item La structure non standard du tableau peut rendre difficile la compréhension de l'information présente.
+  \item Le texte brut extrait ne permet pas une lecture fluide ou une analyse éclairée.
+\end{itemize}
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbackslash{}textbf{Module} : Un module est un ensemble de fonctions et de variables regroupées pour réaliser une tâche spécifique.
+\textbackslash{}textbf{Composition de modules} : Les modules peuvent être composés pour créer des structures plus complexes.
+\textbackslash{}textbf{Héritage} : Les modules peuvent hériter des propriétés d'autres modules.
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $Y = H_3(H_2(H_1(X)))$$
+  \item $\displaystyle $M_k(M_{k-1}(\cdots (M_2(M_1(X)))\cdots))$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Module}
+\begin{itemize}
+  \item Un module peut contenir plusieurs sous-modules $H_i$.
+  \item Un module est une entité qui peut être utilisée pour organiser le code.
+  \item Exemple : Un module peut être vu comme une boîte noire qui prend une entrée $X$ et produit une sortie.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Composition de modules}
+\begin{itemize}
+  \item Les modules peuvent être composés de manière séquentielle.
+  \item La composition permet de créer des structures plus complexes à partir de modules simples.
+  \item Exemple : $Y = H_3(H_2(H_1(X)))$ montre comment les modules $H_1$, $H_2$ et $H_3$ sont composés.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Héritage}
+\begin{itemize}
+  \item Un module peut hériter les propriétés d'un autre module.
+  \item Cela permet de personnaliser les modules.
+  \item Exemple : Un module peut hériter d'un module de base et ajouter des fonctionnalités supplémentaires.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+l-< Yla br9u2 cahrehe 0. Iozlule Y = Ho(x( Pjlx)) ) Inlyicah U 2o 1 So - ImgLuz ; hh; S2quhi8 dass Lu 0| 'ubvi Cahc personlala bk 8s Wo duls un 8 uF, m-Lualo lenFeniv plun'eurs Snu io Phos Hj (azi Zh)] 1 avexd énb (fi< 4akp4" MwMk-   \textasciitilde{} (nel 'Mply) N2' , H2 , 'pske h'v; Is-lls pek
+}
+\end{tcolorbox}
+\end{document}

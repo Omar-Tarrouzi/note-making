@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+
+% Encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Maths
+\usepackage{amsmath, amssymb, amsfonts}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{microtype}
+
+% En-tête / pied de page
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Mathématiques / Signal / Physique}
+\lhead{Note de cours}
+\cfoot{\thepage}
+
+% Couleurs et boîtes
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\begin{document}
+
+% ---- PAGE DE TITRE ----
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Huge\bfseries Transformée de Fourier et applications \par}
+  \vspace{1cm}
+  {\Large Matière : Mathématiques / Signal / Physique \par}
+  \vspace{0.5cm}
+  {\large Niveau : Université (Licence) \par}
+  \vspace{0.5cm}
+  {\large Date : 07/05/2026 \par}
+  \vspace*{\fill}
+\end{titlepage}
+
+% ---- SECTION 1 : CONCEPTS ----
+\section{Concepts abordés}
+\begin{itemize}
+  \item Transformée de Fourier
+  \item Convolution
+  \item Intégration par parties
+  \item Linéarité de la transformée de Fourier
+\end{itemize}
+
+% ---- SECTION 2 : CONTENU ----
+\section{Contenu du cours}
+
+\subsection*{Formules clés}
+\begin{itemize}
+  \item $\displaystyle F(f)(\alpha) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x) e^{-i\alpha x} dx$
+  \item $\displaystyle F(f*g)(\alpha) = \sqrt{2\pi} F(f)(\alpha) \cdot F(g)(\alpha)$
+  \item $\displaystyle F(f)(\alpha) = \frac{1}{1-\alpha^2-2i\alpha} \left[ \frac{1}{2} \sqrt{\frac{1}{2\pi}} \frac{\sin(\frac{\alpha}{4})}{\frac{\alpha}{4}} - \frac{i}{\sqrt{2\pi}} \frac{1}{1+\alpha^2} \right]$
+\end{itemize}
+
+\subsection*{Explications pédagogiques}
+
+\subsubsection*{Transformée de Fourier}
+La transformée de Fourier est une opération qui permet de décomposer une fonction en ses composantes fréquentielles. Elle est définie par l'équation \$F(f)(\textbackslash\{\}alpha) = \textbackslash\{\}frac\{1\}\{\textbackslash\{\}sqrt\{2\textbackslash\{\}pi\}\} \textbackslash\{\}int\_\{-\textbackslash\{\}infty\}\textasciicircum{}\{\textbackslash\{\}infty\} f(x) e\textasciicircum{}\{-i\textbackslash\{\}alpha x\} dx\$.
+
+\subsubsection*{Convolution}
+La convolution de deux fonctions \$f\$ et \$g\$ est une opération qui combine ces deux fonctions. La transformée de Fourier de la convolution est donnée par \$F(f*g)(\textbackslash\{\}alpha) = \textbackslash\{\}sqrt\{2\textbackslash\{\}pi\} F(f)(\textbackslash\{\}alpha) \textbackslash\{\}cdot F(g)(\textbackslash\{\}alpha)\$.
+
+\subsubsection*{Intégration par parties}
+L'intégration par parties est une technique utilisée pour intégrer des fonctions. Elle est utilisée ici pour calculer la transformée de Fourier de certaines fonctions.
+
+
+% ---- SECTION 3 : TEXTE BRUT ----
+\section{Transcription brute du tableau}
+\begin{quote}\ttfamily\small
+On voit sur le tableau plusieurs équations liées à la transformée de Fourier et à la convolution. La première équation est la transformée de Fourier d'une fonction \$f\$. La deuxième équation est la formule de convolution. Les autres équations sont des exemples de calcul de transformée de Fourier pour des fonctions spécifiques.
+\end{quote}
+
+\end{document}

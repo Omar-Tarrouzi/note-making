@@ -1,4 +1,3 @@
-installe this 
 # Vision & Traitement d'image
 opencv-python
 numpy
@@ -8,6 +7,15 @@ easyocr
 ollama
 torch
 torchvision
+scikit-learn
+joblib
+
+# Bot & Web Service
+python-telegram-bot
+fastapi
+uvicorn
+python-multipart
 
 # Utilitaires
 python-dotenv
+groq

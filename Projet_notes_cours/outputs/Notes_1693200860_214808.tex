@@ -1,0 +1,82 @@
+\documentclass[12pt,a4paper]{article}
+
+% Encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Maths
+\usepackage{amsmath, amssymb, amsfonts}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{microtype}
+
+% En-tête / pied de page
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Réseaux de neurones}
+\lhead{Note de cours}
+\cfoot{\thepage}
+
+% Couleurs et boîtes
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\begin{document}
+
+% ---- PAGE DE TITRE ----
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Huge\bfseries Implémentation d'un MLP \par}
+  \vspace{1cm}
+  {\Large Matière : Réseaux de neurones \par}
+  \vspace{0.5cm}
+  {\large Niveau : L3 \par}
+  \vspace{0.5cm}
+  {\large Date : 07/05/2026 \par}
+  \vspace*{\fill}
+\end{titlepage}
+
+% ---- SECTION 1 : CONCEPTS ----
+\section{Concepts abordés}
+\begin{itemize}
+  \item MLP
+  \item implémentation
+  \item réseau de neurones
+  \item fonction d'activation
+\end{itemize}
+
+% ---- SECTION 2 : CONTENU ----
+\section{Contenu du cours}
+
+\subsection*{Formules clés}
+\begin{itemize}
+  \item $\displaystyle $E = mc^2$$
+  \item $\displaystyle $a < a + b$$
+  \item $\displaystyle $y = \sigma(Wx + b)$$
+\end{itemize}
+
+\subsection*{Explications pédagogiques}
+
+\subsubsection*{MLP}
+Un MLP (Multi-Layer Perceptron) est un type de réseau de neurones artificiels utilisé pour la classification et la régression.
+
+\subsubsection*{implémentation}
+L'implémentation d'un MLP nécessite la définition de couches de neurones, la fonction d'activation et l'algorithme d'apprentissage.
+
+\subsubsection*{fonction d'activation}
+La fonction d'activation est utilisée pour introduire de la non-linéarité dans le réseau, permettant d'apprendre des relations complexes entre les entrées et les sorties.
+
+
+% ---- SECTION 3 : TEXTE BRUT ----
+\section{Transcription brute du tableau}
+\begin{quote}\ttfamily\small
+L\#3 - Implémentation. Implementation from scratch (la partie Backend) Pour illustrer cette notion, on s'intéresse à l'implémentation d'un MLP à une seule couche cachée (1 hidden layer) avec 256 neurones (h=256) from scratch. Seule couche cachée avec 256 neurones qui accepte en entrée une image 28x28 (qu'on doit convertir en un vecteur) réalisant la tâche de classification (multi-classes) avec 10 classes. Em pratique, cela se traduit plutôt LyTorch par; 1) Soit une implémentation from scratch (poids + calculs manuels) 2) Soit une implémentation concise (haut-niveau) avec nn.Sequential, nn.Linear, nn.ReLU, ...
+\end{quote}
+
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Analyse de Donnees}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Transformée de Fourier et Exponentielles Complexes} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Analyse de Donnees} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & L2 \\
+\textbf{Date :}   & 12/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+\subsection*{Résumé}
+
+Ce cours couvre les bases de l'Analyse de Donnees.
+
+\subsection*{Définitions}
+
+\begin{itemize}
+  \item Définition 1 : L'Analyse de Donnees est une technique utilisée pour extraire des informations pertinentes dans un ensemble de données.
+\end{itemize}
+
+\begin{itemize}
+  \item Définition 2 : L'Analyse de Donnes implique l'utilisation d'instruments mathématiques et statistiques pour décrire, modéliser et prédire les comportements et relations entre variables dans une base de données.
+\end{itemize}
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Définition de la Transformée de Fourier} : Explication avec $e^{ix}$
+\textbf{Formule d'Euler} : Lien entre exponentielles complexes et trigonométrie
+\textbf{Exponentielles Complexes} : Propriétés et applications
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $e^{ix} = \cos(x) + i\sin(x)$$
+  \item $\displaystyle $\cos(x) = \frac{e^{ix} + e^{-ix}}{2}$$
+  \item $\displaystyle $\cos^2(x) = \frac{\cos(2x) + 1}{2}$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Définition de la Transformée de Fourier}
+La transformée de Fourier est une opération qui décompose une fonction en ses composantes fréquentielles. Elle est définie comme : $F(\omega) = \int_{-\infty}^{\infty} f(x)e^{-i\omega x}dx$. C'est un outil puissant pour analyser les signaux et les fonctions.
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Formule d'Euler}
+La formule d'Euler est une équation fondamentale en mathématiques : $e^{ix} = \cos(x) + i\sin(x)$. Elle relie les fonctions trigonométriques et les exponentielles complexes. Voici comment elle fonctionne :
+\begin{itemize}
+  \item \textbf{Partie réelle} : $\cos(x) = \frac{e^{ix} + e^{-ix}}{2}$
+  \item \textbf{Partie imaginaire} : $\sin(x) = \frac{e^{ix} - e^{-ix}}{2i}$
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Exponentielles Complexes}
+Les exponentielles complexes sont des fonctions de la forme $e^{z}$ où $z$ est un nombre complexe. Elles ont des propriétés intéressantes :
+\begin{itemize}
+  \item $e^{z+z'} = e^{z}e^{z'}$
+  \item $e^{z} = e^{a+ib} = e^{a}e^{ib}$ où $z = a + ib$
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+loxy 8o24 1 Tnan Panné G8 M Ralre Manenar @FBuac Evenll N yPfsld Cort 0 4 bapihn 4 Fumuk Y Fumul 713 2 9 JEul r Msiva Nohhia Cçœ = eix 0 + 2+€' Tu2 Kxell Cxetiai( mnka+ 6\} Celx = @ve 4r Ceroa  Y 24 Jfln Euml Ak6- ! 0-e 27 Julz) 2 4 Moiva \#xer+ Cgsz) 50h4 4 Vme7L = Cn(?z) (e2)? inx 11 e Cgl2x) 9 5/ Expsnekere 2 Vcoz Csxe \#z=a+ib (9 tr Ot;b Exenl4 eze \&.e Linzauser 8 Crk) d Mkz) P Y \#z,z' ec C0s6)\_ Au Cej AamHuuun\}urak exe e Ux r [CMa)= e0 \&2 Je e2€ Cje) g Mz 8; Je da\{nudhok Gsrkg à viall Rek J \{:Isr P(P
+}
+\end{tcolorbox}
+\end{document}

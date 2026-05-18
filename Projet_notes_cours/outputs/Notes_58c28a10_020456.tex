@@ -1,0 +1,173 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Réseaux de Neurones}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge\bfseries\textcolor{groqpurple}{Backpropagation dans un Réseau de Neurones Simple} \par}
+\vspace{1cm}
+{\Large Matière : \textcolor{conceptblue}{Réseaux de Neurones} \par}
+\vspace{0.5cm}
+{\large Niveau : L2/L3 - Licence en Informatique ou Mathématiques \par}
+\vspace{0.3cm}
+{\large Source : \textit{Hybrid (Ollama + Groq)} \par}
+\vspace{0.3cm}
+{\large Date : 11/05/2026 \par}
+\vspace*{\fill}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+D'accord, voici un résumé 'ADHD-friendly' de vos notes :
+
+\begin{itemize}
+  \item Titre : Les notes sur le tableau
+  \item Points clés :
+  \item \textbackslash{}textbf{Fonctionnement du modèle} : Un système de notation qui utilise des listes à puces pour les points clés.
+  \item Définitions importantes :
+\end{itemize}
+
+\begin{itemize}
+  \item Le modèle utilise un système de notation qui se base sur la fréquence et l'importance des caractères dans une chaîne de texte.
+  \item Les valeurs numériques utilisées sont spécifiques au modèle.
+\end{itemize}
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbackslash{}textbf{Neurone artificiel} : Un neurone artificiel est une fonction qui prend des entrées, les pondère, les somme, puis applique une fonction d'activation.
+\textbackslash{}textbf{Backpropagation} : Algorithme utilisé pour entraîner les réseaux de neurones en minimisant l'erreur de prédiction.
+\textbackslash{}textbf{Dérivée de la fonction de perte} : Mesure de la variation de l'erreur par rapport aux paramètres du modèle.
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $E = \frac{1}{2} \sum\_{j=1}^{n} (y_j - \hat{y_j})^2$$
+  \item $\displaystyle $\nabla\_{w_1}L = (y_i - \hat{y_i}) \sigma'(z_i) x_1$$
+  \item $\displaystyle $w_1 \leftarrow w_1 - \alpha \nabla\_{w_1}L$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Neurone artificiel}
+\begin{itemize}
+  \item Un neurone artificiel reçoit des entrées $x_i$.
+  \item Chaque entrée est multipliée par un poids $w_i$.
+  \item Les produits sont sommés : $z = \sum w_i x_i + b$.
+  \item Une fonction d'activation $\sigma(z)$ est appliquée pour produire la sortie.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Backpropagation}
+\#\#\# Étapes de la Backpropagation
+
+1. \textbackslash{}textbf{Initialisation} :
+\begin{itemize}
+  \item Initialiser les poids $w_i$ et le biais $b$ aléatoirement.
+\end{itemize}
+
+2. \textbackslash{}textbf{Forward Pass} :
+\begin{itemize}
+  \item Calculer la sortie du neurone : $z_i = \sum w_i x_i + b$.
+  \item Appliquer la fonction d'activation : $y_i = \sigma(z_i)$.
+\end{itemize}
+
+3. \textbackslash{}textbf{Calcul de l'erreur} :
+\begin{itemize}
+  \item Fonction de perte (erreur quadratique moyenne) : $L = \frac{1}{2} (y_i - \hat{y_i})^2$.
+\end{itemize}
+
+4. \textbackslash{}textbf{Backward Pass (Backpropagation)} :
+\begin{itemize}
+  \item Calculer la dérivée de l'erreur par rapport aux poids : $\nabla\_{w_i}L = (y_i - \hat{y_i}) \sigma'(z_i) x_i$.
+  \item Mettre à jour les poids : $w_i \leftarrow w_i - \alpha \nabla\_{w_i}L$.
+\end{itemize}
+
+\#\#\# Exemple
+
+\begin{itemize}
+  \item \textbackslash{}textbf{Données} :
+  \item Entrées : $x_1 = 0, x_2 = 3$.
+  \item Poids initiaux : $w_1 = 0, w_2 = 0$.
+  \item Biais initial : $b = 0$.
+\end{itemize}
+
+\begin{itemize}
+  \item \textbackslash{}textbf{Forward Pass} :
+  \item $z_1 = 0 \cdot 0 + 0 \cdot 3 + 0 = 0$.
+  \item $y_1 = \sigma(0) = 0.5$.
+\end{itemize}
+
+\begin{itemize}
+  \item \textbackslash{}textbf{Erreur} : Supposons $y_1 = 0, \hat{y_1} = 1$.
+\end{itemize}
+
+\begin{itemize}
+  \item \textbackslash{}textbf{Backward Pass} :
+  \item $\nabla\_{w_1}L = (0 - 1) \sigma'(0) \cdot 0 = 0$.
+  \item $w_1 \leftarrow 0 - \alpha \cdot 0 = 0$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+'J1 : f(xcy CAL Inkaiwe bce e)z \{kuta 2l01 lej\_-0 2; Yvn W2 Ekhe L( 4)-\% (;  fca warcl J= Yz VA + Yaz 0 \% 014 3 1L -(i-*) s.) 71 [; su4 5(24) = 0r5 Puhd:) Vul - (7:-94 )(2f).Ziz hc 5i(s 0A\_ st Y22 7bL   (/;-4;).6' (ri) 011 \{011 014(ofF-ox/x\} = € \textasciitilde{}e165 oFj \%4T XA2 imchalsalun selucer) 21) Parzml W1 +42Vet 6(2) a 2 R6(ar) z +6 2 d1Ft @f5 X 0 + <vv Lphj9qkm .
+}
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Mathématiques}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge\bfseries\textcolor{groqpurple}{Nombres complexes et formule d'Euler} \par}
+\vspace{1cm}
+{\Large Matière : \textcolor{conceptblue}{Mathématiques} \par}
+\vspace{0.5cm}
+{\large Niveau : Lycée / Université \par}
+\vspace{0.3cm}
+{\large Source : \textit{Hybrid (Ollama + Groq)} \par}
+\vspace{0.3cm}
+{\large Date : 11/05/2026 \par}
+\vspace*{\fill}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Voici un résumé de notes simplifié et accessible :
+
+\textbackslash{}textbf{Résumé des données}
+
+\begin{itemize}
+  \item XeR : une valeur de référence
+  \item iR [z/ ix Izl-laf : un terme complexe impliquant les variables \textbackslash{}textbf{iR}, \textbackslash{}textbf{x}, \textbackslash{}textbf{Izl-laf}
+  \item Clg 5 (oj i0 212/2*/224 40 40\textasciitilde{}b e Cof+aau0 0+€ = 928 |42 \textasciitilde{}Ke C8j l (\textasciitilde{}0) *8,45
+\end{itemize}
++ Résumé : valeur calculée en fonction de plusieurs variables et constantes
+\begin{itemize}
+  \item Reeyl Z = 9+10 €C Raz) iy=-1 'Jnlzer Z-a+ib Dfimhi\_ (Gae+424 Cer - +ÀA.r Q+ib = '
+\end{itemize}
++ Analyse : relation entre les variables, avec des opérations arithmétiques et trigonométriques
+\begin{itemize}
+  \item |z| B+aam 0 +iao(-e) \&2 J\textasciitilde{}iawb
+\end{itemize}
++ Résultat final : une valeur de z avec des constantes et des opérations additionnées
+
+\textbackslash{}textbf{Conclusion}
+Les notes montrent que les données sont complexes et impliquent plusieurs variables et constantes. Pour comprendre le résumé, il faut décomposer les termes complexes et identifier les relations entre les variables.
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbackslash{}textbf{Nombres complexes} : Représentation et opérations
+\textbackslash{}textbf{Formule d'Euler} : $e^{i\theta} = \cos\theta + i\sin\theta$
+\textbackslash{}textbf{Représentation polaire} : $a+ib=|z|(\cos\theta + i\sin\theta)$
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $Z = a+ib$$
+  \item $\displaystyle $e^{i\theta} = \cos\theta + i\sin\theta$$
+  \item $\displaystyle $a+ib=|z|(\cos\theta+i\sin\theta)=|z|e^{i\theta}$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Nombres complexes}
+\begin{itemize}
+  \item Un nombre complexe $Z$ peut s'écrire sous la forme $Z = a+ib$, où :
+  \item $a$ est la partie réelle ($\text{Re}(z)$)
+  \item $b$ est la partie imaginaire ($\text{Im}(z)$)
+  \item $i$ est l'unité imaginaire, avec $i^2 = -1$
+  \item Exemple : $Z = 3 + 4i$, avec $\text{Re}(z) = 3$ et $\text{Im}(z) = 4$
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Formule d'Euler}
+\begin{itemize}
+  \item La formule d'Euler relie les fonctions trigonométriques et les exponentielles :
+\end{itemize}
+$e^{i\theta} = \cos\theta + i\sin\theta$
+\begin{itemize}
+  \item Où :
+  \item $e$ est la base du logarithme naturel
+  \item $i$ est l'unité imaginaire
+  \item $\theta$ est l'angle en radians
+  \item Conséquences :
+  \item $e^{-i\theta} = \cos(-\theta) + i\sin(-\theta) = \cos\theta - i\sin\theta$
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Représentation polaire}
+\begin{itemize}
+  \item Un nombre complexe $a+ib$ peut aussi s'écrire sous forme polaire :
+\end{itemize}
+$a+ib=|z|(\cos\theta + i\sin\theta)=|z|e^{i\theta}$
+\begin{itemize}
+  \item Où :
+  \item $|z| = \sqrt{a^2 + b^2}$ est le module de $z$
+  \item $\theta = \text{Arg}(z)$ est l'argument de $z$
+  \item Exemple : $3+4i = 5(\cos\theta + i\sin\theta)$ avec $|z|=5$ et $\theta = \arctan(\frac{4}{3})$
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+XeR € iR [z/ ix Izl-laf Clg 5 (oj i0 212/2*/224 40 40\textasciitilde{}b e Cof+aau0 0+€ = 928 |42 \textasciitilde{}Ke C8j l (\textasciitilde{}0) *8,45 Cae)\_ Reeyl Z = 9+10 €C Raz) iy=-1 'Jnlzer Z-a+ib Dfimhi\_ (Gae+424  Cer - +ÀA.r Q+ib = ' |z| B+aam 0 +iao(-e) \&2 J\textasciitilde{}iawb
+}
+\end{tcolorbox}
+\end{document}

@@ -2,108 +2,68 @@ import cv2
 import easyocr
 import ollama
 import os
-import time
+import sys
 
-def preprocess_image(image_path):
-    """
-    Applies basic OpenCV filters to make whiteboard text pop out
-    and reduce background glare/noise before OCR.
-    """
-    print("[1/3] Preprocessing image...")
-    
-    if not os.path.exists(image_path):
-        raise FileNotFoundError(f"L'image {image_path} est introuvable.")
+# Ajoute le dossier racine au chemin de recherche de Python
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
+# Import direct de la fonction
+try:
+    from src.predict_logic import predict_course
+except ModuleNotFoundError:
+    # Si l'import relatif échoue encore, on essaie l'import direct selon ta structure
+    from src.predict_logic import predict_course
+
+def run_full_pipeline(image_path):
+    print(f"--- Traitement de l'image : {os.path.basename(image_path)} ---")
+
+    # 1. PRÉTRAITEMENT OPENCV
     img = cv2.imread(image_path)
+    if img is None: 
+        return "Erreur", f"Fichier introuvable ou chemin mal écrit : {image_path}"
     
-    # Convert to grayscale
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    
-    # Blur slightly to remove high-frequency noise
-    blurred = cv2.GaussianBlur(gray, (5, 5), 0)
-    
-    # Adaptive thresholding is great for whiteboards with uneven lighting
-    thresh = cv2.adaptiveThreshold(
-        blurred, 255, 
-        cv2.ADAPTIVE_THRESH_GAUSSIAN_C, 
-        cv2.THRESH_BINARY, 11, 2
-    )
-    
-    return thresh
+    processed = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 11, 2)
 
-def extract_text(preprocessed_img):
-    """
-    Uses EasyOCR to extract text from the processed numpy array.
-    It will automatically use your GTX 1650 (CUDA) if PyTorch is configured correctly.
-    """
-    print("[2/3] Extracting text with EasyOCR (this might take a moment)...")
-    
-    # Initialize the reader with French and English
-    reader = easyocr.Reader(['fr', 'en'], gpu=True) 
-    
-    # detail=0 returns just the text strings, not the bounding boxes
-    results = reader.readtext(preprocessed_img, detail=0)
-    
-    extracted_text = " ".join(results)
-    return extracted_text
+    # 2. EXTRACTION OCR
+    print("[1/3] Extraction du texte (EasyOCR)...")
+    reader = easyocr.Reader(['fr', 'en'], gpu=False) 
+    results = reader.readtext(processed, detail=0)
+    full_text = " ".join(results)
 
-def summarize_with_llm(text):
+    if not full_text.strip():
+        return "Inconnue", "Aucun texte détecté."
+
+    # 3. CLASSIFICATION VIA LLAMA
+    print("[2/3] Classification du cours...")
+    matiere = predict_course(full_text)
+    print(f" -> Matière détectée : {matiere}")
+
+    # 4. GÉNÉRATION DU RÉSUMÉ
+    print("[3/3] Génération du résumé (Llama 3.2)...")
+    summary_prompt = f"""
+    Tu es un expert en {matiere}. 
+    Résume ces notes de tableau : {full_text}
+    Fais un résumé structuré en français (Titre, Points clés, Concepts).
     """
-    Sends the raw, messy OCR text to local Ollama (Llama 3.2)
-    to clean it up and generate a structured summary.
-    """
-    print("[3/3] Generating structured summary with Llama 3.2...")
-    
-    system_prompt = (
-        "Tu es un assistant pédagogique expert. "
-        "Voici un texte extrait d'une photo de tableau blanc via OCR. "
-        "Il contient probablement des fautes d'orthographe ou des mots coupés. "
-        "Ta mission est de :\n"
-        "1. Corriger silencieusement les erreurs de l'OCR.\n"
-        "2. Structurer le contenu sous forme de notes de cours claires (avec des puces, des titres).\n"
-        "3. Mettre en évidence les concepts clés."
-    )
-    
+
     try:
-        response = ollama.chat(model='llama3.2', messages=[
-            {'role': 'system', 'content': system_prompt},
-            {'role': 'user', 'content': f"Voici le texte brut :\n\n{text}"}
-        ])
-        return response['message']['content']
+        response = ollama.chat(model='llama3.2', messages=[{'role': 'user', 'content': summary_prompt}])
+        return matiere, response['message']['content']
     except Exception as e:
-        return f"Erreur de connexion à Ollama : {e}"
+        return matiere, f"Erreur Llama : {str(e)}"
 
-# ==========================================
-# EXECUTION
-# ==========================================
+# --- EXECUTION ---
 if __name__ == "__main__":
-    # TODO: Replace with the path to a test image from your dataset
-    TEST_IMAGE_PATH = "data/raw/test_whiteboard_01.jpg" 
+    # Test avec ton image de Fourier (vérifie bien le nom du fichier !)
+    img_test = r"C:\Users\loukh\Documents\4IA-S8\PFA\note-making\Projet_notes_cours\data\raw_DL\WhatsApp Image 2026-03-04 at 15.04.07.jpeg"
     
-    start_time = time.time()
-    
-    try:
-        # Step 1: Vision
-        processed_img = preprocess_image(TEST_IMAGE_PATH)
-        
-        # Step 2: OCR
-        raw_text = extract_text(processed_img)
-        print("\n--- TEXTE BRUT (OCR) ---")
-        print(raw_text)
-        print("------------------------\n")
-        
-        # Step 3: NLP
-        if raw_text.strip():
-            summary = summarize_with_llm(raw_text)
-            print("\n--- RÉSUMÉ STRUCTURÉ (LLAMA 3.2) ---")
-            print(summary)
-            print("------------------------------------\n")
-        else:
-            print("Aucun texte n'a pu être extrait de l'image.")
-            
-    except Exception as e:
-        print(f"Une erreur est survenue : {e}")
-        
-    finally:
-        elapsed = time.time() - start_time
-        print(f"\nTemps d'exécution total : {elapsed:.2f} secondes.")
+    if os.path.exists(img_test):
+        matiere, resume = run_full_pipeline(img_test)
+        print("\n" + "="*50)
+        print(f"MATIÈRE DÉTECTÉE : {matiere}")
+        print("-" * 50)
+        print(resume)
+        print("="*50)
+    else:
+        print(f"ERREUR : L'image n'existe pas ici : {img_test}")

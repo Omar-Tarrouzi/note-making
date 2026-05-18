@@ -1,0 +1,37 @@
+text,label
+"Deep Learning Neural Networks MLP Perceptron Backpropagation Gradient Descent ReLU Softmax Cross-Entropy Layers Neurons",Deep Learning
+"Convolutional Neural Networks CNN Pooling Padding Stride Kernel Filters Feature Maps Image Classification ResNet LeNet",Deep Learning
+"Recurrent Neural Networks RNN LSTM GRU Sequence Modeling Natural Language Processing NLP Hidden State Gates",Deep Learning
+"Optimizers Adam SGD RMSProp Learning Rate Scheduler Momentum Weight Decay Overfitting Dropout Batch Normalization",Deep Learning
+"PyTorch nn.Module Linear Sequential Conv2d MaxPool2d optim.Adam loss_fn training loop tensors cuda gpu",Deep Learning
+"Activation Functions Sigmoid Tanh ReLU Leaky ReLU ELU activation map non-linearity",Deep Learning
+"Analyse de Données Statistiques Inférence Corrélation Régression Linéaire Multiple p-value Intervalle de Confiance",Analyse de Données
+"Traitement du Signal Transformée de Fourier DFT FFT Spectre Fréquence échantillonnage Théorème de Shannon repliement aliasing",Analyse de Données
+"Filtre numérique Passe-bas Passe-haut Passe-bande Réponse impulsionnelle RIF RII convolution convolutionnelle",Analyse de Données
+"Python Pandas DataFrame Series Manipulation de données nettoyage preprocessing Imputation Outliers",Analyse de Données
+"Visualisation de données Matplotlib Seaborn Histogramme Boxplot Nuage de points Scatter plot",Analyse de Données
+"Analyse de Fourier séries de fourier spectre de puissance harmonique fondamentale signal périodique",Analyse de Données
+"{ Ennn Linear(256); n} #zn Glul) (256;410) {ët na nn UneacC cad g;nci 'badays; HkskZ sveC",Deep Learning
+"name; mnasasutià Lazstinear(? {izlhnear? ide 'secondy (name ReLU@) Ptem #scrip",Deep Learning
+"net FuR@E Torchgrand Haie rInt(asme Sequen_ HE(gan RcL LazxLJnë- Éctürevra",Deep Learning
+"9310515624 4{ PREPAMENTN) Jjud [oaG @5œ R2R RanndsF?pus 75 néa [g1]6 U2i; 52E92k*%; JIEXAMEN: MATüL dg(r)",Analyse de Données
+"931051 9242485 PRERAREOT Tavpued Fouies ë/jë MAæH; 0h3@ TFD637= RL%* ERàdswî #TFDw j;9;",Analyse de Données
+"235 {902428 PRET62ETON ai [ExanEAn 92 ` Inowpoungeîde Füviex Diode [6an622 {XG Cxiask88 1è# Pizÿ",Analyse de Données
+"RBe7c s98rm Re7c FîOwùN '@i@ g2nV~ë [9@î",Analyse de Données
+"J@ll 9*@lkè @//ë@) R@ d]v@eq @ '5 G) @6E 454 @4 43 @rg~ÿ 508)=",Analyse de Données
+"0c jcm FDbAd (3 i10b % XC ) Je;#ÿ 2 X(g) '90) 'AuRode - XAMEl PaJag}",Analyse de Données
+"1 Ewy [Buen xgi: igu Fr Don [ Tod @l) 21 Equiahig @dmëÉ AUPAS 6 Daw?l*0d qviadila sénak XGg)",Analyse de Données
+"Sal üL @2 yHh (o; {i7r@illai gau ëIcOj} 548 2 =3 MXloj; ##* 5 'hm; @elN 26 ~ei 82 ÆëÏ !:H.",Analyse de Données
+"xenil [unounakir Ïu;} ~acdi Don;ooovo eo Padhu fWë 'Dïciet [7@660o655)ne0 QQsv 60 'Afnèg",Analyse de Données
+"(O) -> (O) -> (O) layer1 layer2 layer3 dense hidden units neuron network",Deep Learning
+"[3x3 conv] -> [2x2 pool] -> [flatten] stride 2 padding 1 kernel",Deep Learning
+"input layer -> weights w1 w2 b1 -> activation -> output y_hat",Deep Learning
+"x -> [encoder] -> z -> [decoder] -> x_prime latent space bottleneck",Deep Learning
+"O-O-O-O MLP architecture nodes connections synapses forward pass",Deep Learning
+"--- | --- | --- | --- table data visualization analysis columns rows",Analyse de Données
+"H(f) spectrum graph axis frequency magnitude phase plot signal",Analyse de Données
+"x(t) y(n) [sum] [z^-1] digital system block diagram feedback loop",Analyse de Données
+"E[X] Var(X) sigma plot normal distribution curve bell curve",Analyse de Données
+"scatter plot cluster 1 cluster 2 centroids k-means separation",Analyse de Données"22 ""s6lelou))) 942/ 4= _ 4 ; Ma = nn Linear (20,256) R , 1 6,256 na Lincar ""(256) 1,4, 244e( 09 (C {Mz Kslmte] Hzm Relu() Mn nvdk 2nn Lnear (256,440) Izjrs 4 Hs F5 race( 10) 'Scl & akrniclan) ;(2, Unehly yswpe A hau 2l"",4 lozl cachde CacRu H aY Ve) 4 7,l2) Wo ctow ncun, la 7 24u : ("", 8| lowe &~orie (2,26) A221 Jnaut & Mrou Hkshk-&,5 Sun :(,, ) 92 Wu 2 (, 2 [6l Y Llfsu "";Jiait- {sbm:(a) : (6, 0)",Deep Learning
+"0ii Nde (;, 7a -ndoco 23/ 6 /86 A4H S becaci 22)36126 rarne 751] Dm_Pei  ne Pasennc oen) Pven 0 4  NameQ sxe 522x [facz Gal 6600 E= Tak iladen IJ-Pasnnr 04rk Ng-Gurflhs Pi_Gskfaba Olua 0el @v<",Deep Learning
+"nec KPO torch. rand( net(x) for nare paron print(nane kaclu- Ste(4< 94 'nsaf A Modlulle  L esule 6 tail U asSen ~ulaz? Q4 Qf5 lafe dotine Lbee Ou cvs nec nn.Sequen Lâclze fésmdre Aa Coc nn. LazyLine Reluo), kasoska eLazylinee Sxa)qu #ehsteeture Ssqashull: Guron L, print(net) Permek Japkqur M Jullerho) heKxl_ Lociele ahensl Yonahm danAn ordre M(kzl; (x)) Asklkn Lecturemiepis Ixavuu ' premier ~p6 laeh second Tizc biwag",Deep Learning

@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Traitement du Signal - Transformée de Fourier}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Transformée de Fourier Discrète (TDF)} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Traitement du Signal - Transformée de Fourier} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Bac + 2 \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+\textbf{Résumé de notes d'Analyse de Données}
+
+Les notes présentent un tableau avec divers codes et nombres. Voici quelques points clés :
+
+\begin{itemize}
+  \item Les variables \textbf{Ic}, \textbf{Xg}, \textbf{Xd}, \textbf{Y} et \textbf{Xo} sont utilisées pour les données.
+  \item La fonction \textbf{e(s)} est présentée comme une opération mathématique.
+  \item La formule \textbf{(X + 26) / (X - 2)} est également évaluée.
+  \item Les valeurs de \textbf{Xg}, \textbf{Xd}, \textbf{Y} et \textbf{Xo} sont associées à certaines opérations.
+  \item Une équation \textbf{4(10;3 Fi(o+o))} est présentée comme une opération mathématique.
+\end{itemize}
+
+En résumé, ces notes donnent des informations sur la manipulation de variables mathématiques et les résultats des opérations.
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Transformée de Fourier Discrète (TDF)} : outil mathématique pour analyser les signaux discrets
+\textbf{Échantillonnage} : représentation d'un signal continu par des valeurs discrètes
+\textbf{Fréquence} : mesure de la répétition d'un signal dans le domaine fréquentiel
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $X(k) = \sum_{n=0}^{N-1} x(n) e^{-i\frac{2\pi}{N}kn}$$
+  \item $\displaystyle $x(n) = \frac{1}{N} \sum_{k=0}^{N-1} X(k) e^{i\frac{2\pi}{N}kn}$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Transformée de Fourier Discrète (TDF)}
+\#\#\# Qu'est-ce que la TDF ?
+
+La Transformée de Fourier Discrète (TDF) est une méthode mathématique utilisée pour analyser les signaux discrets. Elle permet de passer d'une représentation temporelle d'un signal à une représentation fréquentielle.
+
+\#\#\#\# Comment ça marche ?
+
+\begin{itemize}
+  \item On prend un signal discret $x(n)$ de longueur $N$.
+  \item On calcule la TDF $X(k)$ pour $k = 0, 1, ..., N-1$ :
+  \item $X(k) = \sum_{n=0}^{N-1} x(n) e^{-i\frac{2\pi}{N}kn}$
+  \item Chaque $X(k)$ représente l'amplitude et la phase des composantes fréquentielles du signal à la fréquence $\frac{k}{N}$.
+\end{itemize}
+
+\#\#\# Exemple
+
+Supposons un signal discret $x(n) = (-2, 1, 5, -4)$ de longueur $N=4$.
+
+\begin{itemize}
+  \item Calcul de $X(0)$ :
+  \item $X(0) = (-2) + 1 + 5 - 4 = 0$
+  \item Calcul de $X(1)$ :
+  \item $X(1) = (-2 - 5) - i(1 - 4) = -7 + 3i$
+\end{itemize}
+
+\#\#\# Pourquoi est-ce utile ?
+
+\begin{itemize}
+  \item Analyse fréquentielle des signaux discrets.
+  \item Filtrage numérique.
+  \item Compression de données.
+\end{itemize}
+
+\#\#\# Équation clé
+
+$X(k) = \sum_{n=0}^{N-1} x(n) e^{-i\frac{2\pi}{N}kn}$
+
+\#\#\#\# Décomposition de l'équation
+
+\begin{itemize}
+  \item $X(k)$ : Transformée de Fourier Discrète de $x(n)$ à la fréquence $k$.
+  \item $x(n)$ : Signal discret à l'instant $n$.
+  \item $N$ : Longueur du signal.
+  \item $e^{-i\frac{2\pi}{N}kn}$ : Terme de rotation dans le plan complexe (formule d'Euler).
+  \item $\frac{2\pi}{N}k$ : Fréquence normalisée.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+Ic, 26) \textasciitilde{} 2 (Xg 263)20) 1Xo), X \textasciitilde{}g" Te *(2)) -/ (\% 0 vR Q (8\_5) =i +2) TF X() 953 +34 \textasciitilde{}i2r 27 TF 0 e; 21 @:caka)+c4N9  5 2 9 R Ra x |" iy4* 3r 4 x(4e + 2 C xe 1 i\_ \#x(a)e In . + 2(s)) "(4+26)) (e+s)\_ 1@3 2 44) 8-3.6=X6)8 Y Xo) € = Xd Y() 13 48.3 h=6 J\textasciicircum{} x(4  Selulj x (3)ë'2 9 Equahon 2--K 4(10;3 Fi(o+o)- 73;-X0 YENI 6-4)= Exademek -i9L 7 Scchins X(g) 2 € 1514 TEXAMEN +(A) Hagy X@fr 2-2+44S\_4=l X(o) Fzu > (44)-+ '9.98 Yl) - 4-N h=0 46.\%f '48 24 ("(0) - i4a3e 2 Je 4dg; 0z1] seda Sco)x €
+}
+\end{tcolorbox}
+\end{document}

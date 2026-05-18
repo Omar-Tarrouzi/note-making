@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+
+% Encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Maths
+\usepackage{amsmath, amssymb, amsfonts}
+
+% Mise en page
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{microtype}
+
+% En-tête / pied de page
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Mathématiques}
+\lhead{Note de cours}
+\cfoot{\thepage}
+
+% Couleurs et boîtes
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\begin{document}
+
+% ---- PAGE DE TITRE ----
+\begin{titlepage}
+  \centering
+  \vspace*{\fill}
+  {\Huge\bfseries Préparation à l'examen - Transformée de Fourier \par}
+  \vspace{1cm}
+  {\Large Matière : Mathématiques \par}
+  \vspace{0.5cm}
+  {\large Niveau : Licence \par}
+  \vspace{0.5cm}
+  {\large Date : 07/05/2026 \par}
+  \vspace*{\fill}
+\end{titlepage}
+
+% ---- SECTION 1 : CONCEPTS ----
+\section{Concepts abordés}
+\begin{itemize}
+  \item Transformée de Fourier
+  \item Propriétés de la Transformée de Fourier
+  \item Linéarité
+  \item Translation
+  \item Homothétie
+  \item Dérivée
+  \item Produit de convolution
+\end{itemize}
+
+% ---- SECTION 2 : CONTENU ----
+\section{Contenu du cours}
+
+\subsection*{Formules clés}
+\begin{itemize}
+  \item $\displaystyle \mathcal{F}(e^{-a|t})(\alpha) = \frac{1}{\sqrt{2\pi}} \left( \frac{2a}{a^2 + \alpha^2} \right)$
+  \item $\displaystyle \mathcal{F}(f * g)(\alpha) = \sqrt{2\pi} \mathcal{F}(f)(\alpha) \mathcal{F}(g)(\alpha)$
+  \item $\displaystyle \mathcal{F}(f'(x))(\alpha) = i\alpha \mathcal{F}(f)(\alpha)$
+\end{itemize}
+
+\subsection*{Explications pédagogiques}
+
+\subsubsection*{Transformée de Fourier}
+La transformée de Fourier est une opération qui permet de décomposer une fonction en ses composantes fréquentielles. Elle est définie par \$\textbackslash\{\}mathcal\{F\}(f)(\textbackslash\{\}alpha) = \textbackslash\{\}frac\{1\}\{\textbackslash\{\}sqrt\{2\textbackslash\{\}pi\}\} \textbackslash\{\}int\_\{-\textbackslash\{\}infty\}\textasciicircum{}\{+\textbackslash\{\}infty\} f(x) e\textasciicircum{}\{-i\textbackslash\{\}alpha x\} dx\$.
+
+\subsubsection*{Linéarité}
+La transformée de Fourier est linéaire, c'est-à-dire que \$\textbackslash\{\}mathcal\{F\}(af + bg) = a\textbackslash\{\}mathcal\{F\}(f) + b\textbackslash\{\}mathcal\{F\}(g)\$.
+
+\subsubsection*{Translation}
+La translation de \$f(x)\$ par \$t\$ se traduit par \$e\textasciicircum{}\{-i\textbackslash\{\}alpha t\}\textbackslash\{\}mathcal\{F\}(f)(\textbackslash\{\}alpha)\$.
+
+
+% ---- SECTION 3 : TEXTE BRUT ----
+\section{Transcription brute du tableau}
+\begin{quote}\ttfamily\small
+Préparation à l'examen Math 4 - 12 juin 2024 de 14h30 à 16h30. Exercice 1 : \$\textbackslash\{\}mathcal\{F\}(2\textbackslash\{\}pi e\textasciicircum{}\{-2\textbackslash\{\}pi|t|\})(\textbackslash\{\}alpha) = 2\textbackslash\{\}pi \textbackslash\{\}mathcal\{F\}(e\textasciicircum{}\{-2\textbackslash\{\}pi|t|\})(\textbackslash\{\}alpha) = \textbackslash\{\}frac\{2\textbackslash\{\}pi\}\{\textbackslash\{\}sqrt\{2\textbackslash\{\}pi\}\} \textbackslash\{\}left( \textbackslash\{\}frac\{2 \textbackslash\{\}cdot 2\textbackslash\{\}pi\}\{(2\textbackslash\{\}pi)\textasciicircum{}2 + \textbackslash\{\}alpha\textasciicircum{}2\} \textbackslash\{\}right) = \textbackslash\{\}frac\{2\textbackslash\{\}pi\}\{\textbackslash\{\}sqrt\{2\textbackslash\{\}pi\}\} \textbackslash\{\}cdot \textbackslash\{\}frac\{4\textbackslash\{\}pi\}\{4\textbackslash\{\}pi\textasciicircum{}2 + \textbackslash\{\}alpha\textasciicircum{}2\}\$
+\end{quote}
+
+\end{document}

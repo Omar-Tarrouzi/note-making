@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ===== Palette ADHD-Friendly =====
+\definecolor{conceptblue}{RGB}{41, 98, 255}
+\definecolor{formulaorange}{RGB}{255, 145, 0}
+\definecolor{explgreen}{RGB}{0, 168, 107}
+\definecolor{groqpurple}{RGB}{124, 58, 237}
+\definecolor{ollamagreen}{RGB}{34, 139, 34}
+\definecolor{titlebg}{RGB}{30, 30, 46}
+
+% ===== Boîtes colorées =====
+\newtcolorbox{conceptbox}[1]{%
+  colback=conceptblue!8, colframe=conceptblue, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=4mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{formulabox}[1]{%
+  colback=formulaorange!8, colframe=formulaorange, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{explbox}[1]{%
+  colback=explgreen!6, colframe=explgreen, coltitle=white,
+  title={\bfseries #1},
+  fonttitle=\bfseries, arc=1mm, enhanced,
+  boxrule=1pt
+}
+
+\newtcolorbox{ollamabox}[1]{%
+  colback=ollamagreen!6, colframe=ollamagreen, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=3mm, enhanced,
+  top=3mm, bottom=3mm,
+  boxrule=1.5pt
+}
+
+\newtcolorbox{schemabox}[1]{%
+  colback=white, colframe=groqpurple, coltitle=white,
+  title={\large\bfseries #1},
+  fonttitle=\bfseries, arc=2mm, enhanced,
+  attach boxed title to top left={xshift=3mm, yshift=-3mm, yshifttext=-1mm},
+  boxed title style={colback=groqpurple, arc=1mm},
+  boxrule=1pt
+}
+
+% ===== En-tête / Pied de page =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textcolor{groqpurple}{Mathématiques}}
+\lhead{\textcolor{conceptblue}{Note ADHD-Friendly}}
+\cfoot{\thepage}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+\begin{tcolorbox}[colback=titlebg, colframe=titlebg, arc=10mm, sharp corners=southwest, boxrule=0pt, left=1cm, right=1cm, top=1cm, bottom=1cm]
+\centering
+{\Huge\bfseries\textcolor{white}{Transformée de Fourier Discrète et Inverse} \par}
+\end{tcolorbox}
+\vspace{1.5cm}
+{\Large\bfseries Matière : \textcolor{conceptblue}{Mathématiques} \par}
+\vspace{1cm}
+{\large\textbf{Compte-rendu de cours intelligent}\par}
+\vspace{0.8cm}
+\begin{tabular}{rl}
+\textbf{Niveau :} & Université \\
+\textbf{Date :}   & 11/05/2026 \\
+\textbf{Source :} & \textit{Hybrid (Ollama + Groq)} \\
+\textbf{Auteurs :} & Omar Tarrouzi \& Rayane Loukhmi \\
+\end{tabular}
+\vspace*{\fill}
+{\itshape Généré automatiquement par le pipeline SmartNotes\par}
+\end{titlepage}
+\begin{ollamabox}{Résumé Local (Ollama)}
+Erreur LLM : Invalid \textbackslash{}escape: line 21 column 24 (char 474)
+\end{ollamabox}
+\vspace{0.5cm}
+\section*{\textcolor{groqpurple}{Analyse Experte (Groq Vision)}}
+\begin{conceptbox}{Concepts clés}
+\textbf{Transformée de Fourier Discrète} : outil mathématique pour analyser les signaux discrets
+\textbf{Transformée de Fourier Inverse} : permet de retrouver le signal d'origine à partir de sa représentation fréquentielle
+\end{conceptbox}
+\vspace{0.5cm}
+\begin{formulabox}{Formules détectées}
+\begin{itemize}
+  \item $\displaystyle $e^{i\theta} = \cos\theta + i\sin\theta$$
+\end{itemize}
+\end{formulabox}
+\vspace{0.5cm}
+\subsection*{\textcolor{explgreen}{Explications approfondies}}
+\begin{explbox}{Transformée de Fourier Discrète}
+\begin{itemize}
+  \item La Transformée de Fourier Discrète (TFD) est une méthode pour passer d'un signal discret dans le domaine temporel à sa représentation dans le domaine fréquentiel.
+  \item Elle est définie par : $X_k = \sum_{n=0}^{N-1} x_n e^{-i2\pi kn/N}$.
+  \item \textbf{À quoi ça sert ?} : Analyser le contenu fréquentiel d'un signal.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Transformée de Fourier Inverse}
+\begin{itemize}
+  \item La Transformée de Fourier Inverse (TFI) permet de retrouver le signal d'origine à partir de sa représentation fréquentielle.
+  \item Elle est définie par : $x_n = \frac{1}{N} \sum_{k=0}^{N-1} X_k e^{i2\pi kn/N}$.
+  \item \textbf{À quoi ça sert ?} : Revenir au signal temporel à partir des fréquences.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Formule d'Euler}
+\begin{itemize}
+  \item La formule d'Euler est : $e^{i\theta} = \cos\theta + i\sin\theta$.
+  \item \textbf{Pourquoi est-elle importante ?} :
+  \item Elle relie les fonctions trigonométriques et les exponentielles complexes.
+  \item Utile pour représenter les nombres complexes sous forme polaire.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\begin{explbox}{Périodicité de $e^{i\theta}$}
+\begin{itemize}
+  \item $e^{i\theta} = e^{i(\theta + 2k\pi)}$ pour tout $k \in \mathbb{Z}$.
+  \item \textbf{Conséquence} : $e^{i\theta}$ est périodique de période $2\pi$.
+  \item \textbf{Exemple} :
+  \item $k=0$ => $\theta_0 = 0$ => $z_0 = 1$.
+  \item $k=1$ => $\theta_1 = \pi$ => $z_1 = -1$.
+\end{itemize}
+\end{explbox}
+\vspace{0.3cm}
+\section{Transcription brute (EasyOCR)}
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title=Texte OCR]
+{\ttfamily\small
+1C=e € = v TF @c a Dhnode Qauns tF Jus ek :[s àQ87 InVtae € ev Cabtipa i6 Rez 9i0. 0y i 2\&t 08\textasciitilde{} e € EXAEN , ! Pe7 'II Hatn 4 4,0 Tna-Bun \_ Liéak . LFwvù = xXkT Rez Tiaph J0 zkid Hordliui Re TFjL ')wé 5 Rzo Deu j4 TF T(F) 4-OT-0 17b-2 [88 R\%EG Rz \textasciicircum{} 4Gh2k \textasciitilde{} @-ar -z-é81 02-97 \textasciitilde{}ua\}-LHIToknssaa| Rz2 4 7 3-4 Tf 2dr fyue \textasciitilde{} 0,- 37 5i2-4 R-3 ` 9
+}
+\end{tcolorbox}
+\end{document}
